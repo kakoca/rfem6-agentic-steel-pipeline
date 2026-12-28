@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rfem6-agentic-steel-pipeline"
+version = "0.1.0"
+description = "AI-agent-driven structural steel modeling, code-checking, 1D bar nesting, and executive DXF/PDF/BOM detailing pipeline for Dlubal RFEM 6."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [{ name = "Kaio Crispin de Aguiar" }]
+keywords = [
+  "structural-engineering",
+  "dlubal",
+  "rfem6",
+  "steel-detailing",
+  "dxf",
+  "ezdxf",
+  "cutting-stock",
+  "ai-agents",
+]
+dependencies = [
+  "ezdxf>=1.4",
+  "matplotlib>=3.9",
+  "rich>=13.9",
+  "typer>=0.15",
+]
+
+[project.optional-dependencies]
+rfem = [
+  "RFEM==2.0.1",
+  "requests>=2.31",
+  "suds-community>=1.2",
+]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["detalhamento_garagem"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

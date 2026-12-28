@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# RFEM local models & generated output
+*.rf6
+models/
+detalhamento_saida/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
