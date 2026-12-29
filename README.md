@@ -4,6 +4,8 @@ AI-agent-driven structural steel **modeling, code-checking, optimization, 1D cut
 
 > **Language note:** Domain identifiers, ABNT terminology, and generated engineering reports are intentionally in Portuguese to align with Brazilian structural engineering standards (`ABNT NBR 14762`, `NBR 8800`, `NBR 8681`, `NBR 6123`). Code structure, typing, CLI, and tests follow modern Python 3.12+ practices.
 
+![Generated Steel Canopy Models Showcase](docs/images/01_hero_showcase_modelos.png)
+
 ---
 
 ## Why This Exists
@@ -37,6 +39,44 @@ flowchart LR
 
 ---
 
+## Generated Outputs Showcase
+
+All technical drawings, BOM tables, bar-cutting plans, and reports below were generated directly by this pipeline from two structural configurations of a 2.20 m × 4.00 m cold-formed steel canopy module.
+
+### Executive Detailing Sheets (Vector PDF from DXF)
+
+Complete shop-ready sheets including longitudinal elevation, cross-section, roof plan, Detail A (base plate & stiffeners), individual piece drawings with `CORTE AA`, BOM table with profile sketches, and 6 m commercial bar-cutting plan:
+
+| Model A — Vertical Column ("Y" Frame) | Model B — Inclined 17° ("V" Frame) |
+| :---: | :---: |
+| ![Model A Executive Sheet](docs/images/02_prancha_executiva_modelo_vertical_Y.png) | ![Model B Executive Sheet](docs/images/02b_prancha_executiva_modelo_inclinado_V.png) |
+
+### CAD Longitudinal Elevations (DXF)
+
+Layered, AutoCAD-compatible DXF output opened directly in CAD (`ESTRUTURA`, `PERFIS`, `COTAS`, `DETALHES`, `LINHA_OCULTA`, `EIXO`, `TABELAS`, `CARIMBO`):
+
+| Model A — Vertical Column (DXF) | Model B — Inclined 17° (DXF) |
+| :---: | :---: |
+| ![Model A DXF Elevation](docs/images/03_cad_dxf_modelo_vertical_Y.png) | ![Model B DXF Elevation](docs/images/04_cad_dxf_modelo_inclinado_V.png) |
+
+### Automated Executive HTML Reports (Inline SVG + BOM + 6 m Cutlist)
+
+Self-contained printable HTML reports embedding inline SVG projections, material quantities, 6.00 m stock-bar nesting efficiency, ELU/ELS summary tables, and fabrication notes:
+
+| Model A — HTML Report | Model B — HTML Report |
+| :---: | :---: |
+| ![Model A HTML Report](docs/images/05_relatorio_html_modelo_vertical_Y.png) | ![Model B HTML Report](docs/images/06_relatorio_html_modelo_inclinado_V.png) |
+
+### 3D Structural Reference Renders (Illustrative)
+
+Visual reference renders matching the cold-formed `Ue` steel geometries analyzed in both configurations:
+
+| Model A — Vertical Column ("Y" Frame) | Model B — Inclined 17° ("V" Frame) |
+| :---: | :---: |
+| ![Model A 3D Reference](docs/images/07_render_3d_modelo_vertical_Y.jpg) | ![Model B 3D Reference](docs/images/08_render_3d_modelo_inclinado_V.jpg) |
+
+---
+
 ## Key Engineering Highlights
 
 - **Strict Python 3.12+ domain typing** — `NewType` IDs and units (`NodeId`, `MemberId`, `SectionId`, `Meters`, `Kilonewtons`), `frozen=True` dataclasses, `Protocol` interfaces for SOAP/WSDL stubs, and exhaustive `assert_never` checks.
@@ -57,6 +97,7 @@ flowchart LR
 | `scripts/introspection/` | Local RFEM 6 runtime mapper (`mapear.py`) and captured API surface reference (`rfem6_api_map.txt`) used to ground AI agents |
 | `examples/generate_sample_outputs.py` | Offline demo runner that produces complete synthetic deliverables without RFEM 6 |
 | `examples/sample_output/` | Pre-generated example DXF, vector PDF, HTML/SVG report, Markdown summary, and CSV cutlist from a synthetic 2.2 m × 4.0 m steel canopy |
+| `docs/images/` | Showcase gallery of generated executive PDF sheets, CAD DXF elevations, HTML/SVG reports, and illustrative 3D renders |
 | `tests/` | `pytest` suite covering cutlist/bar-nesting math, fabrication normalization, DXF layers/entities, SVG coordinates, HTML/MD/CSV reports, and PDF rendering |
 
 ---
