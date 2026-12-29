@@ -1,5 +1,7 @@
 # RFEM 6 Agentic Steel Pipeline
 
+🌐 **English** | [Português (BR)](README.pt-BR.md)
+
 AI-agent-driven structural steel **modeling, code-checking, optimization, 1D cutting-stock nesting, and executive detailing** pipeline for **Dlubal RFEM 6** — communicating directly through RFEM 6's **local SOAP/WSDL WebService (`RFEM==2.0.1`)**, with **no paid Dlubal cloud API/MCP credits** and **no external CAD software** required.
 
 > **Language note:** Domain identifiers, ABNT terminology, and generated engineering reports are intentionally in Portuguese to align with Brazilian structural engineering standards (`ABNT NBR 14762`, `NBR 8800`, `NBR 8681`, `NBR 6123`). Code structure, typing, CLI, and tests follow modern Python 3.12+ practices.
